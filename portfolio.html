@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集 | Sandy Song</title>
+    <style>
+        /* 全局样式：和主页统一的暖色调基础 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: #f9f5f0; /* 和主页一致的奶杏色背景 */
+            padding: 40px 20px;
+        }
+
+        /* 顶部返回按钮 + 语言切换：和主页风格统一 */
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6d4c41; /* 主咖色 */
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+            box-shadow: 0 3px 10px rgba(109, 76, 65, 0.1);
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(109, 76, 65, 0.15);
+        }
+
+        .lang {
+            text-align: center;
+        }
+
+        .lang button {
+            padding: 10px 20px;
+            margin: 0 6px;
+            border: none;
+            border-radius: 20px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .lang button.active {
+            background: #6d4c41;
+            color: white;
+        }
+
+        /* 核心布局：PPT式 左目录+右大图 */
+        .portfolio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(109, 76, 65, 0.07);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* 左侧图片目录：缩略图列表 */
+        .thumbnail-list {
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            max-height: 600px;
+            padding-right: 8px;
+        }
+
+        .thumbnail-item {
+            width: 100%;
+            height: 100px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(109, 76, 65, 0.08);
+        }
+
+        .thumbnail-item.active {
+            border-color: #6d4c41; /* 选中态：主咖色边框 */
+        }
+
+        .thumbnail-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(109, 76, 65, 0.12);
+        }
+
+        .thumbnail-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 右侧大图展示区：移除按钮后优化居中 */
+        .main-image-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .main-image {
+            max-width: 100%;
+            max-height: 550px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(109, 76, 65, 0.1);
+            object-fit: contain; /* 保证图片完整显示，不裁剪 */
+        }
+
+        /* 图片标题：中英文切换 */
+        .image-title {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #5c4033; /* 文字咖色 */
+        }
+
+        /* 中英文内容切换控制 */
+        .title-cn, .title-en {
+            display: none;
+        }
+
+        .title-cn.active, .title-en.active {
+            display: block;
+        }
+
+        /* 响应式适配：小屏幕下变成上下布局 */
+        @media (max-width: 768px) {
+            .portfolio-container {
+                flex-direction: column;
+            }
+            .thumbnail-list {
+                width: 100%;
+                flex-direction: row;
+                max-height: 120px;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+            .thumbnail-item {
+                width: 100px;
+                flex-shrink: 0;
+            }
+            .main-image-wrapper {
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部：返回按钮 + 语言切换 -->
+    <div class="header">
+        <a href="index.html" class="back-btn">← 返回主页</a>
+        <div class="lang">
+            <button onclick="switchLang('cn')" class="active" id="btnCN">中文</button>
+            <button onclick="switchLang('en')" id="btnEN">English</button>
+        </div>
+    </div>
+
+    <!-- 核心：PPT式作品集布局 -->
+    <div class="portfolio-container">
+        <!-- 左侧：图片目录（缩略图）- 匹配你的路径和命名规则 -->
+        <div class="thumbnail-list" id="thumbnailList">
+            <div class="thumbnail-item active" data-index="0">
+                <img src="assets/images/work-01.jpg" alt="个人简介" onerror="this.src='https://via.placeholder.com/200x100?text=作品1'">
+            </div>
+            <div class="thumbnail-item" data-index="1">
+                <img src="assets/images/work-02.jpg" alt="徽派别墅群" onerror="this.src='https://via.placeholder.com/200x100?text=作品2'">
+            </div>
+            <div class="thumbnail-item" data-index="2">
+                <img src="assets/images/work-03.jpg" alt="西西弗书店会展设计" onerror="this.src='https://via.placeholder.com/200x100?text=作品3'">
+            </div>
+            <div class="thumbnail-item" data-index="3">
+                <img src="assets/images/work-04.jpg" alt="市集社区本土化改造" onerror="this.src='https://via.placeholder.com/200x100?text=作品4'">
+            </div>
+            <div class="thumbnail-item" data-index="4">
+                <img src="assets/images/work-05.jpg" alt="软装搭配 &平面布局" onerror="this.src='https://via.placeholder.com/200x100?text=作品5'">
+            </div>
+            <div class="thumbnail-item" data-index="5">
+                <img src="assets/images/work-06.jpg" alt="山西古建筑与传统村落手绘" onerror="this.src='https://via.placeholder.com/200x100?text=作品6'">
+            </div>
+        </div>
+
+        <!-- 右侧：大图展示区 - 移除左右按钮，保留标题 -->
+        <div class="main-image-wrapper">
+            <img src="assets/images/work-01.jpg" class="main-image" id="mainImage" alt="当前作品" onerror="this.src='https://via.placeholder.com/800x500?text=图片加载失败'">
+            
+            <!-- 图片标题：中英文切换 -->
+            <div class="image-title">
+                <div class="title-cn active" id="titleCN">
+                    <span id="cnTitle">个人简介</span>
+                </div>
+                <div class="title-en" id="titleEN">
+                    <span id="enTitle">Personal Profile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 作品数据：你的6张设计作品中英文标题
+        const portfolioData = [
+            { cn: "个人简介", en: "Personal Profile" },
+            { cn: "徽派别墅群", en: "Huizhou Style Villa Complex" },
+            { cn: "西西弗书店会展设计", en: "Sisyphus Bookstore Exhibition Design" },
+            { cn: "市集社区本土化改造", en: "Localized Renovation of Market Community" },
+            { cn: "软装搭配 & 平面布局", en: "Soft Decoration Matching & Layout Planning" },
+            { cn: "山西古建筑与传统村落手绘", en: "Hand-drawing of Shanxi Ancient Architecture & Traditional Villages" }
+        ];
+
+        // 当前选中的图片索引
+        let currentIndex = 0;
+        // 自动轮播定时器
+        let autoPlayTimer = null;
+
+        // 初始化：加载第一张图 + 启动自动轮播
+        initPortfolio();
+
+        // 初始化函数
+        function initPortfolio() {
+            updateMainImage();
+            startAutoPlay(); // 启动自动轮播
+
+            // 点击左侧缩略图切换图片（点击后重置自动轮播）
+            document.querySelectorAll('.thumbnail-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    currentIndex = parseInt(this.dataset.index);
+                    updateMainImage();
+                    resetAutoPlay(); // 点击后重置定时器，避免快速切换
+                });
+            });
+        }
+
+        // 更新大图和缩略图选中态
+        function updateMainImage() {
+            // 生成两位数序号（01/02...），匹配work-01.jpg命名规则
+            const imgNum = (currentIndex + 1).toString().padStart(2, '0');
+            // 更新大图路径：匹配你的assets/images/路径
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = `assets/images/work-${imgNum}.jpg`;
+            mainImage.alt = portfolioData[currentIndex].cn;
+
+            // 更新标题
+            document.getElementById('cnTitle').textContent = portfolioData[currentIndex].cn;
+            document.getElementById('enTitle').textContent = portfolioData[currentIndex].en;
+
+            // 更新缩略图选中态
+            document.querySelectorAll('.thumbnail-item').forEach((item, index) => {
+                if (index === currentIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // 启动自动轮播（5秒切换一次）
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(() => {
+                // 切换到下一张，循环轮播
+                currentIndex = (currentIndex + 1) % portfolioData.length;
+                updateMainImage();
+            }, 5000); // 5000ms = 5秒
+        }
+
+        // 重置自动轮播（点击缩略图后重新计时）
+        function resetAutoPlay() {
+            clearInterval(autoPlayTimer); // 清除原有定时器
+            startAutoPlay(); // 重启定时器
+        }
+
+        // 中英文切换（和主页逻辑统一）
+        function switchLang(lang) {
+            // 切换语言按钮状态
+            document.getElementById('btnCN').classList.toggle('active', lang === 'cn');
+            document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+            
+            // 切换标题语言
+            document.getElementById('titleCN').classList.toggle('active', lang === 'cn');
+            document.getElementById('titleEN').classList.toggle('active', lang === 'en');
+
+            // 切换返回按钮文字
+            const backBtn = document.querySelector('.back-btn');
+            backBtn.textContent = lang === 'cn' ? '← 返回主页' : '← Back to Home';
+        }
+    </script>
+</body>
+</html>

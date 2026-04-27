@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Experience | 校园经历</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: #f9f5f0;
+            padding: 40px 20px;
+        }
+
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6d4c41;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(109, 76, 65, 0.1);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(109, 76, 65, 0.15);
+        }
+
+        .lang button {
+            padding: 10px 20px;
+            margin: 0 6px;
+            border: none;
+            border-radius: 20px;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .lang button.active {
+            background: #6d4c41;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(109, 76, 65, 0.07);
+        }
+
+        .left-menu {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f9f5f0;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            color: #5c4033;
+        }
+
+        .menu-item.active {
+            background: #6d4c41;
+            color: #fff;
+        }
+
+        .right-content {
+            flex: 1;
+            min-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .content-block {
+            display: none;
+        }
+
+        .content-block.active {
+            display: block;
+        }
+
+        h2 {
+            color: #5c4033;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-left: 4px solid #6d4c41;
+            padding-left: 12px;
+        }
+
+        p, li {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .edu-card {
+            background: #f9f5f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .campus-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+
+        .skill-item {
+            margin: 18px 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #5c4033;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #6d4c41;
+            border-radius: 5px;
+        }
+
+        .practice-list li,
+        .award-list li {
+            list-style: none;
+            padding: 14px;
+            background: #f9f5f0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid #6d4c41;
+        }
+
+        .en-text {display: none;}
+        .cn-text {display: block;}
+
+        @media (max-width:768px) {
+            .container {
+                flex-direction: column;
+            }
+            .left-menu {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .menu-item {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" class="back-btn cn-text">← 返回主页</a>
+    <a href="index.html" class="back-btn en-text">← Back to Home</a>
+    <div class="lang">
+        <button onclick="switchLang('cn')" class="active" id="btnCN">中文</button>
+        <button onclick="switchLang('en')" id="btnEN">English</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="left-menu">
+        <div class="menu-item active" data-target="edu">
+            <span class="cn-text">教育背景</span>
+            <span class="en-text">Education</span>
+        </div>
+        <div class="menu-item" data-target="skill">
+            <span class="cn-text">专业技能</span>
+            <span class="en-text">Skills</span>
+        </div>
+        <div class="menu-item" data-target="practice">
+            <span class="cn-text">校园实践</span>
+            <span class="en-text">Practice</span>
+        </div>
+        <div class="menu-item" data-target="award">
+            <span class="cn-text">获奖荣誉</span>
+            <span class="en-text">Awards</span>
+        </div>
+    </div>
+
+    <div class="right-content">
+        <!-- 教育背景 -->
+        <div class="content-block active" id="edu">
+            <h2 class="cn-text">教育背景</h2>
+            <h2 class="en-text">Education</h2>
+
+            <div class="edu-card">
+                <strong class="cn-text">成都轻工职业技术大学 | 艺术设计 | 专科</strong>
+                <strong class="en-text">Chengdu University of Light Industry | Art Design | Diploma</strong>
+                <p>2019.09 - 2022.06</p>
+                <img class="campus-img" src="assets/images/edu-1.jpg">
+            </div>
+
+            <div class="edu-card">
+                <strong class="cn-text">西华大学 | 环境设计 | 本科</strong>
+                <strong class="en-text">Xihua University | Environmental Design | Bachelor</strong>
+                <p>2022.09 - 2024.06</p>
+                <img class="campus-img" src="assets/images/edu-2.jpg">
+            </div>
+
+            <p class="cn-text" style="margin-top:16px;"><strong>Core Courses</strong></p>
+            <p class="cn-text">环境心理学、商业空间、景观初步设计、中外美术史、古建筑与传统村落考察</p>
+            <p class="en-text">Environmental Psychology, Commercial Space, Landscape Design, Art History, Ancient Architecture & Village Research</p>
+        </div>
+
+        <!-- 专业技能 -->
+        <div class="content-block" id="skill">
+            <h2 class="cn-text">专业技能</h2>
+            <h2 class="en-text">Skills</h2>
+
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span class="cn-text">设计软件（CAD / PS / SU / 3Dmax）</span>
+                    <span class="en-text">Design Software (CAD / PS / SU / 3Dmax)</span>
+                    <span>95%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span class="cn-text">剪辑创作（PR / 剪映 / AI）</span>
+                    <span class="en-text">Video Editing (PR / CapCut / AI)</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span class="cn-text">数据分析（Excel / Python）</span>
+                    <span class="en-text">Data Analysis (Excel / Python)</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span class="cn-text">英语读写 & 工具能力</span>
+                    <span class="en-text">English Reading & Tools</span>
+                    <span>88%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+            </div>
+        </div>
+
+        <!-- 校园实践 -->
+        <div class="content-block" id="practice">
+            <h2 class="cn-text">校园实践</h2>
+            <h2 class="en-text">Practice</h2>
+
+            <ul class="practice-list">
+                <li>
+                    <strong class="cn-text">2020.11–2020.12 第一届社团管理部先锋村团干培训｜组织者</strong>
+                    <strong class="en-text">2020.11–2020.12 1st Youth League Cadre Training | Organizer</strong>
+                    <img class="campus-img" src="assets/images/practice-1.jpg">
+                </li>
+                <li>
+                    <strong class="cn-text">2023.04–2024.06 西华大学美术与设计学院｜党支部组织委员</strong>
+                    <strong class="en-text">2023.04–2024.06 School of Art & Design | Party Branch Committee Member</strong>
+                    <p class="cn-text">协助书记组织支部会议，做好党内思想建设，负责党员选举与转正等工作。</p>
+                    <p class="en-text">Assisted in meetings, party building, member election and confirmation.</p>
+                    <img class="campus-img" src="assets/images/practice-2.jpg">
+                </li>
+                <li>
+                    <strong class="cn-text">2021.04–2021.05 全国第六届大学生艺术展演｜志愿者</strong>
+                    <strong class="en-text">2021.04–2021.05 6th National University Art Exhibition | Volunteer</strong>
+                    <p class="cn-text">负责武汉音乐学院40位参赛师生的接待、调度、住宿、饮食与出行安排。</p>
+                    <p class="en-text">Arranged reception, schedule, accommodation and transportation for 40 teachers & students.</p>
+                    <img class="campus-img" src="assets/images/practice-3.jpg">
+                </li>
+            </ul>
+        </div>
+
+        <!-- 获奖荣誉 -->
+        <div class="content-block" id="award">
+            <h2 class="cn-text">获奖荣誉</h2>
+            <h2 class="en-text">Awards & Honors</h2>
+
+            <ul class="award-list">
+                <li>2019.12 Youth League Cadre Certificate</li>
+                <li>2020.12 Online Speech Contest - 3rd Prize</li>
+                <li>2020.12 National Environmental Protection Knowledge Competition</li>
+                <li>2021.05 Party School Training Certificate</li>
+                <li>2021.05 Short Video Contest - 3rd Prize</li>
+                <li>2021.12 National AIDS Prevention Competition - Excellence Award</li>
+                <li>2022.05 Outstanding League Cadre</li>
+                <li>2022.05 "Understanding China" Video - 3rd Prize</li>
+                <li>2022.05 "Leihu Cup" Academic Paper - 1st Prize</li>
+                <li>2022.05 "Leihu Cup" Innovation Competition - Excellence Award</li>
+                <li>2022.07 2020–2022 Outstanding Cadre</li>
+                <li>2023.04 2020–2022 Academic Scholarship</li>
+                <li>2023.12 Guoqing Cup - 3rd Prize (Sisyphe Bookstore Design)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuItems = document.querySelectorAll('.menu-item');
+    const blocks = document.querySelectorAll('.content-block');
+
+    menuItems.forEach(item=>{
+        item.addEventListener('click',()=>{
+            menuItems.forEach(m=>m.classList.remove('active'));
+            item.classList.add('active');
+            const target = item.dataset.target;
+            blocks.forEach(b=>b.classList.remove('active'));
+            document.getElementById(target).classList.add('active');
+        })
+    })
+
+    function switchLang(lang){
+        document.getElementById('btnCN').classList.toggle('active',lang==='cn');
+        document.getElementById('btnEN').classList.toggle('active',lang==='en');
+        
+        if(lang === "cn"){
+            document.querySelectorAll('.cn-text').forEach(el=>el.style.display='block');
+            document.querySelectorAll('.en-text').forEach(el=>el.style.display='none');
+        }else{
+            document.querySelectorAll('.cn-text').forEach(el=>el.style.display='none');
+            document.querySelectorAll('.en-text').forEach(el=>el.style.display='block');
+        }
+    }
+</script>
+</body>
+</html>

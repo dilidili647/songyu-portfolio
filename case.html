@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Case | 投放案例</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: #f9f5f0;
+            padding: 40px 20px;
+        }
+
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6d4c41;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.25s;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(109, 76, 65, 0.1);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(109, 76, 65, 0.15);
+        }
+
+        .lang button {
+            padding: 10px 20px;
+            margin: 0 6px;
+            border: none;
+            border-radius: 20px;
+            background: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .lang button.active {
+            background: #6d4c41;
+            color: #fff;
+        }
+
+        /* 整体左右布局 同PPT版式 */
+        .case-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(109, 76, 65, 0.07);
+        }
+
+        /* 左侧导航菜单 */
+        .left-menu {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f9f5f0;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            color: #5c4033;
+        }
+
+        .menu-item.active {
+            background: #6d4c41;
+            color: #fff;
+        }
+
+        .menu-item:hover:not(.active) {
+            background: #efe8df;
+        }
+
+        /* 右侧内容区 */
+        .right-content {
+            flex: 1;
+            min-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .content-block {
+            display: none;
+        }
+
+        .content-block.active {
+            display: block;
+        }
+
+        h2 {
+            color: #5c4033;
+            margin-bottom: 20px;
+            font-size: 22px;
+            border-left: 4px solid #6d4c41;
+            padding-left: 12px;
+        }
+
+        p, li {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        /* 数据卡片 */
+        .data-card-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .data-card {
+            background: #f9f5f0;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .data-card .num {
+            font-size: 24px;
+            font-weight: bold;
+            color: #6d4c41;
+            margin-bottom: 6px;
+        }
+
+        /* 图表容器 */
+        .chart-box {
+            width: 100%;
+            height: 280px;
+            margin: 30px 0;
+        }
+
+        /* 技能进度条 */
+        .skill-item {
+            margin: 18px 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: #5c4033;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #6d4c41;
+            border-radius: 5px;
+        }
+
+        /* 响应式 */
+        @media (max-width:768px) {
+            .case-container {
+                flex-direction: column;
+            }
+            .left-menu {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .menu-item {
+                flex: 1;
+                text-align: center;
+            }
+        }
+
+        /* 中英文文字 */
+        .en-text {display: none;}
+        .cn-text {display: block;}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-btn cn-text">← 返回主页</a>
+        <a href="index.html" class="back-btn en-text">← Back to Home</a>
+        <div class="lang">
+            <button onclick="switchLang('cn')" class="active" id="btnCN">中文</button>
+            <button onclick="switchLang('en')" id="btnEN">English</button>
+        </div>
+    </div>
+
+    <div class="case-container">
+        <!-- 左侧菜单 -->
+        <div class="left-menu">
+            <div class="menu-item active" data-target="info">
+                <span class="cn-text">个人综述</span>
+                <span class="en-text">Profile</span>
+            </div>
+            <div class="menu-item" data-target="edu">
+                <span class="cn-text">教育背景</span>
+                <span class="en-text">Education</span>
+            </div>
+            <div class="menu-item" data-target="work">
+                <span class="cn-text">工作经历</span>
+                <span class="en-text">Work Experience</span>
+            </div>
+            <div class="menu-item" data-target="project1">
+                <span class="cn-text">TikTok投放项目</span>
+                <span class="en-text">TikTok Project</span>
+            </div>
+            <div class="menu-item" data-target="project2">
+                <span class="cn-text">Facebook获客项目</span>
+                <span class="en-text">Facebook Project</span>
+            </div>
+            <div class="menu-item" data-target="skill">
+                <span class="cn-text">专业技能</span>
+                <span class="en-text">Skills</span>
+            </div>
+            <div class="menu-item" data-target="advantage">
+                <span class="cn-text">核心优势</span>
+                <span class="en-text">Advantages</span>
+            </div>
+        </div>
+
+        <!-- 右侧内容区 -->
+        <div class="right-content">
+            <!-- 1.个人综述 -->
+            <div class="content-block active" id="info">
+                <h2 class="cn-text">个人综述</h2>
+                <h2 class="en-text">Profile Overview</h2>
+                <p class="cn-text">
+                    拥有2年海外广告全平台投放实战经验，具备环境设计专业复合背景，精通TikTok、Facebook、Pangle全链路广告投放、账户运维与数据优化工作。擅长将视觉审美赋能广告创意、以数据分析驱动投放策略，结合AI工具提升投放效率与转化效果。操盘过高消耗、多账户海外投放项目，成功实现ROI大幅提升与业务放量，具备完整的海外广告投放策略思维与落地执行能力。
+                </p>
+                <p class="en-text">
+                    With 2 years of practical experience in global multi-platform ad placement, compound background in environmental design. Proficient in TikTok, Facebook, Pangle full-link ads operation, account maintenance & data optimization. Skilled in empowering ad creativity with aesthetic ability, data-driven strategy, and AI tools to improve efficiency and conversion. Experienced in high-budget multi-account overseas projects, with proven ROI improvement & business scaling capability.
+                </p>
+
+                <div class="data-card-wrap">
+                    <div class="data-card">
+                        <div class="num">2 Years</div>
+                        <div class="cn-text">海外投放经验</div>
+                        <div class="en-text">Overseas Experience</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">3 Platforms</div>
+                        <div class="cn-text">TikTok/FB/Pangle</div>
+                        <div class="en-text">Main Platforms</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">40%-60%</div>
+                        <div class="cn-text">视觉优化CTR提升</div>
+                        <div class="en-text">CTR Lift by Design</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.教育背景 -->
+            <div class="content-block" id="edu">
+                <h2 class="cn-text">教育背景</h2>
+                <h2 class="en-text">Education</h2>
+                <p><strong>西华大学 | 环境设计 本科</strong></p>
+                <ul class="cn-text">
+                    <li>核心能力：塑造了扎实的视觉审美能力、结构化逻辑思维与高效沟通能力。</li>
+                    <li>专业转化：将设计思维融入广告创意与策略表达，具备通过视觉优化提升广告CTR的天然优势（40%-60%）。</li>
+                    <li>综合素养：拥有良好的创意策划、用户洞察与视觉表达能力，能精准匹配海外广告投放的创意与技术需求。</li>
+                </ul>
+                <ul class="en-text">
+                    <li>Solid aesthetic judgment, logical thinking & communication skills.</li>
+                    <li>Design thinking applied to ad creativity, boosting CTR by 40%-60% via visual optimization.</li>
+                    <li>Strong creative planning, user insight and visual output for overseas ads.</li>
+                </ul>
+            </div>
+
+            <!-- 3.工作经历 -->
+            <div class="content-block" id="work">
+                <h2 class="cn-text">工作经历</h2>
+                <h2 class="en-text">Work Experience</h2>
+                <p><strong>皓尊信息技术（成都）有限公司</strong> &nbsp; 海外广告投放专员 &nbsp; 2025.01-至今</p>
+                <ul class="cn-text">
+                    <li>账户管理：统筹TikTok、Facebook、Pangle三大平台广告投放全流程，独立管理20+广告账户矩阵，实现单日消耗峰值$10,000+。</li>
+                    <li>策略优化：搭建多维度数据监测体系，通过Excel透视表与回归分析法，将项目整体ROI从80%提升至140%+，覆盖5+海外核心市场。</li>
+                    <li>增长实战：负责关键词投放、搜索广告优化及素材差异化迭代，有效提升广告CTR与转化效率，实现规模化放量。</li>
+                    <li>工具与运维：熟练运用圣盾、Meta Ads Manager、Adspower等工具进行账户运维，结合AI工具完成受众分层、预算优化与成本管控。</li>
+                </ul>
+                <ul class="en-text">
+                    <li>Managed 20+ accounts on TikTok/Facebook/Pangle, daily peak spend over $10,000.</li>
+                    <li>Data optimization lifted overall ROI from 80% to 140%+, covering 5+ core markets.</li>
+                    <li>Keyword ads, material iteration & large-scale scaling.</li>
+                    <li>Skilled in Meta Ads Manager, Adspower, AI audience segmentation & budget control.</li>
+                </ul>
+
+                <div class="chart-box">
+                    <canvas id="roiChart"></canvas>
+                </div>
+            </div>
+
+            <!-- 4.TikTok项目 -->
+            <div class="content-block" id="project1">
+                <h2 class="cn-text">核心项目｜TikTok RSOC关键词投放优化</h2>
+                <h2 class="en-text">Key Project｜TikTok RSOC Optimization</h2>
+                <p>2025.03 - 2025.04</p>
+                <ul class="cn-text">
+                    <li>问题攻坚：针对ROI波动、关键词匹配度低、素材同质化等痛点，进行深度数据拆解与分析。</li>
+                    <li>执行策略：搭建关键词拓展、分层分类、精准测试全流程体系，并建立Day1/Day3/Day7分阶段数据追踪机制。</li>
+                </ul>
+                <ul class="en-text">
+                    <li>Data analysis on ROI fluctuation, low keyword matching & creative homogenization.</li>
+                    <li>Built full-process keyword testing & multi-cycle data tracking system.</li>
+                </ul>
+
+                <div class="data-card-wrap">
+                    <div class="data-card">
+                        <div class="num">170%+</div>
+                        <div class="cn-text">最终ROI</div>
+                        <div class="en-text">Final ROI</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">$11,000+</div>
+                        <div class="cn-text">日消耗峰值</div>
+                        <div class="en-text">Daily Peak Spend</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">+367%</div>
+                        <div class="cn-text">日利润增长</div>
+                        <div class="en-text">Daily Profit Growth</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">$155,098</div>
+                        <div class="cn-text">项目总利润</div>
+                        <div class="en-text">Total Profit</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5.Facebook项目 -->
+            <div class="content-block" id="project2">
+                <h2 class="cn-text">核心项目｜Facebook GP多主页获客</h2>
+                <h2 class="en-text">Key Project｜Facebook GP Acquisition</h2>
+                <p>2025.10 - 2026.03</p>
+                <ul class="cn-text">
+                    <li>项目管理：负责MM/AM/MR三大主页的投放与运营，制定受众分层、版位优化与预算严控策略。</li>
+                    <li>落地执行：完成素材翻译、剪辑、本地化适配，落地单导模式投放流程，熟练应对Meta平台风控。</li>
+                </ul>
+                <ul class="en-text">
+                    <li>Operation for 3 fan pages, audience segmentation & strict budget control.</li>
+                    <li>Localized creatives, one-link delivery and Meta risk control.</li>
+                </ul>
+
+                <div class="data-card-wrap">
+                    <div class="data-card">
+                        <div class="num">$83,730.52</div>
+                        <div class="cn-text">累计消耗</div>
+                        <div class="en-text">Total Spend</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">9,676</div>
+                        <div class="cn-text">总获客量</div>
+                        <div class="en-text">Total Leads</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">$8.65</div>
+                        <div class="cn-text">平均获客成本</div>
+                        <div class="en-text">Avg. Cost/Lead</div>
+                    </div>
+                    <div class="data-card">
+                        <div class="num">60%+</div>
+                        <div class="cn-text">主页有效率</div>
+                        <div class="en-text">Page Efficiency</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6.专业技能 -->
+            <div class="content-block" id="skill">
+                <h2 class="cn-text">专业技能</h2>
+                <h2 class="en-text">Professional Skills</h2>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>全平台广告投放 / Full-Platform Ads</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>数据分析 & ROI优化 / Data & ROI</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>多账户运维 & 风控 / Account Operation</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:88%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>AI创意 & 工具赋能 / AI & Creativity</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>视觉审美 & 素材优化 / Design & Creative</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:92%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7.核心优势 -->
+            <div class="content-block" id="advantage">
+                <h2 class="cn-text">核心优势</h2>
+                <h2 class="en-text">Core Advantages</h2>
+                <ul class="cn-text">
+                    <li><strong>复合背景：</strong>设计+投放双背景，创意审美与数据思维兼备，更懂海外用户审美与广告转化逻辑。</li>
+                    <li><strong>实战操盘：</strong>具备独立负责高消耗账户与多市场项目的全流程能力，从测试、优化到放量的闭环经验。</li>
+                    <li><strong>AI赋能：</strong>熟练运用AI工具提升投放效率与创意产出，精准契合海外广告智能化发展趋势。</li>
+                    <li><strong>方法论成熟：</strong>拥有标准化的“测试-分析-迭代-放量”增长闭环，决策逻辑清晰高效。</li>
+                </ul>
+                <ul class="en-text">
+                    <li>Dual background of design & advertising, with both aesthetic sense and data thinking.</li>
+                    <li>Full-cycle experience in high-budget multi-market project operation.</li>
+                    <li>AI tools proficient for higher efficiency & creative output.</li>
+                    <li>Mature "Test-Analyze-Iterate-Scale" standardized growth method.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 左侧菜单切换
+        const menuItems = document.querySelectorAll('.menu-item');
+        const blocks = document.querySelectorAll('.content-block');
+
+        menuItems.forEach(item=>{
+            item.addEventListener('click',()=>{
+                // 菜单高亮
+                menuItems.forEach(m=>m.classList.remove('active'));
+                item.classList.add('active');
+                // 内容切换
+                const target = item.dataset.target;
+                blocks.forEach(b=>b.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            })
+        })
+
+        // 中英文切换
+        let currentLang = "cn";
+        function switchLang(lang){
+            currentLang = lang;
+            document.getElementById('btnCN').classList.toggle('active',lang==='cn');
+            document.getElementById('btnEN').classList.toggle('active',lang==='en');
+
+            if(lang === "cn"){
+                document.querySelectorAll('.cn-text').forEach(el=>el.style.display='block');
+                document.querySelectorAll('.en-text').forEach(el=>el.style.display='none');
+            }else{
+                document.querySelectorAll('.cn-text').forEach(el=>el.style.display='none');
+                document.querySelectorAll('.en-text').forEach(el=>el.style.display='block');
+            }
+        }
+
+        // ROI 折线图表
+        const roiCtx = document.getElementById('roiChart').getContext('2d');
+        new Chart(roiCtx,{
+            type:'line',
+            data:{
+                labels:['Initial','Optimizing','Scaling'],
+                datasets:[{
+                    label:'Overall ROI',
+                    data:[80,110,140],
+                    borderColor:'#6d4c41',
+                    backgroundColor:'rgba(109,76,65,0.1)',
+                    fill:true,
+                    tension:0.3
+                }]
+            },
+            options:{
+                responsive:true,
+                maintainAspectRatio:false,
+                plugins:{
+                    title:{
+                        display:true,
+                        text:'ROI Growth Trend'
+                    }
+                },
+                scales:{
+                    y:{
+                        ticks:{
+                            callback:v=>v+'%'
+                        }
+                    }
+                }
+            }
+        })
+    </script>
+</body>
+</html>
